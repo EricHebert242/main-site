@@ -90,7 +90,7 @@ export const skillGroups = [
     title: "AI-assisted development",
     icon: "sparkles",
     featured: false,
-    items: ["Claude Code", "Claude Desktop", "Augment Code", "v0 by Vercel"],
+    items: ["Claude Code", "Claude Desktop", "Augment Code", "GitHub Copilot", "v0 by Vercel"],
   },
   {
     title: "Back-end and data",
