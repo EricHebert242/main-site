@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Cloud,
   LayoutTemplate,
@@ -11,18 +13,14 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { useLocale } from "@/components/locale-provider";
 import { SectionHeading } from "@/components/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { skillGroups } from "@/content/site";
+import { skillLayout, type SkillIcon } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-// With an odd number of half-width cards, the last one would sit alone on its row,
-// so it spans both columns instead.
-const halfWidthCount = skillGroups.filter((group) => !group.featured).length;
-const lastSpansFullWidth = halfWidthCount % 2 === 1;
-
-const icons: Record<(typeof skillGroups)[number]["icon"], LucideIcon> = {
+const icons: Record<SkillIcon, LucideIcon> = {
   layout: LayoutTemplate,
   users: Users,
   sparkles: Sparkles,
@@ -35,27 +33,35 @@ const icons: Record<(typeof skillGroups)[number]["icon"], LucideIcon> = {
 };
 
 export function Skills() {
+  const { t } = useLocale();
+  const groups = t.skills.groups.map((group, index) => ({ ...group, ...skillLayout[index] }));
+
+  // With an odd number of half-width cards, the last one would sit alone on its row,
+  // so it spans both columns instead.
+  const halfWidthCount = groups.filter((group) => !group.featured).length;
+  const lastSpansFullWidth = halfWidthCount % 2 === 1;
+
   return (
     <section id="skills" aria-labelledby="skills-title" className="border-t py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           id="skills-title"
           index={3}
-          label="Skills"
-          title="What I work with"
-          description="Front-end first, with the full stack, security, and team leadership around it."
+          label={t.skills.label}
+          title={t.skills.title}
+          description={t.skills.description}
         />
 
         <div className="grid gap-4 sm:grid-cols-2">
-          {skillGroups.map((group, index) => {
+          {groups.map((group, index) => {
             const Icon = icons[group.icon];
             return (
               <Card
                 key={group.title}
                 className={cn(
-                  "bg-card/60 transition-colors hover:border-primary/40",
+                  "bg-card transition-colors hover:border-primary/40",
                   group.featured && "border-primary/30 sm:col-span-2",
-                  lastSpansFullWidth && index === skillGroups.length - 1 && "sm:col-span-2",
+                  lastSpansFullWidth && index === groups.length - 1 && "sm:col-span-2",
                 )}
               >
                 <CardHeader>
@@ -65,8 +71,8 @@ export function Skills() {
                     </span>
                     {group.title}
                     {group.featured ? (
-                      <span className="ml-auto font-mono text-xs font-normal tracking-wider text-primary uppercase">
-                        Main focus
+                      <span className="ml-auto text-xs font-medium text-primary">
+                        {t.skills.mainFocus}
                       </span>
                     ) : null}
                   </CardTitle>
@@ -75,7 +81,7 @@ export function Skills() {
                   <ul className="flex flex-wrap gap-2">
                     {group.items.map((item) => (
                       <li key={item}>
-                        <Badge variant="secondary" className="font-mono font-normal">
+                        <Badge variant="secondary" className="font-normal">
                           {item}
                         </Badge>
                       </li>

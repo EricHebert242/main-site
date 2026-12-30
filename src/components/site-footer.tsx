@@ -1,13 +1,18 @@
+"use client";
+
+import { useLocale } from "@/components/locale-provider";
 import { site } from "@/content/site";
 
 export function SiteFooter() {
+  const { t } = useLocale();
+
   return (
     <footer className="border-t">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 font-mono text-xs text-muted-foreground sm:flex-row sm:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-muted-foreground sm:flex-row sm:justify-between">
         <p>
           © {new Date().getFullYear()} {site.name}
         </p>
-        <p>Built with Next.js, TypeScript, and shadcn/ui</p>
+        <p>{t.footer.built}</p>
       </div>
     </footer>
   );

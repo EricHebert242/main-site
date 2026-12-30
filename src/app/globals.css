@@ -49,43 +49,44 @@
 }
 
 /*
- * Graphite blueprint theme — dark slate, one electric-blue accent.
- * The site is dark-only, so these values live on :root.
+ * Category-standard theme: white ground, near-black ink, one blue accent.
+ * Clean sans type throughout, conventional grid, product-page rhythm.
+ * The site is light-only, so these values live on :root.
  */
 :root {
-  color-scheme: dark;
-  --background: #111418;
-  --foreground: #e6e9ee;
-  --card: #161a20;
-  --card-foreground: #e6e9ee;
-  --popover: #161a20;
-  --popover-foreground: #e6e9ee;
-  --primary: #4c8dff;
-  --primary-foreground: #0a1020;
-  --secondary: #1a2230;
-  --secondary-foreground: #9dbcff;
-  --muted: #1a1f26;
-  --muted-foreground: #8a93a0;
-  --accent: #1a2230;
-  --accent-foreground: #e6e9ee;
-  --destructive: #f87171;
-  --border: #232830;
-  --input: #2a303a;
-  --ring: #4c8dff;
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #111827;
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f4f6;
+  --secondary-foreground: #1f2937;
+  --muted: #f3f4f6;
+  --muted-foreground: #4b5563;
+  --accent: #eff6ff;
+  --accent-foreground: #1e3a8a;
+  --destructive: #dc2626;
+  --border: #e5e7eb;
+  --input: #d1d5db;
+  --ring: #2563eb;
   --radius: 0.5rem;
-  --chart-1: #4c8dff;
-  --chart-2: #9dbcff;
-  --chart-3: #8a93a0;
-  --chart-4: #2a303a;
-  --chart-5: #1a2230;
-  --sidebar: #161a20;
-  --sidebar-foreground: #e6e9ee;
-  --sidebar-primary: #4c8dff;
-  --sidebar-primary-foreground: #0a1020;
-  --sidebar-accent: #1a2230;
-  --sidebar-accent-foreground: #e6e9ee;
-  --sidebar-border: #232830;
-  --sidebar-ring: #4c8dff;
+  --chart-1: #2563eb;
+  --chart-2: #1f2937;
+  --chart-3: #4b5563;
+  --chart-4: #d1d5db;
+  --chart-5: #eff6ff;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #111827;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eff6ff;
+  --sidebar-accent-foreground: #1e3a8a;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #2563eb;
 }
 
 @layer base {
@@ -104,18 +105,7 @@
     cursor: pointer;
   }
   ::selection {
-    @apply bg-primary/30;
-  }
-}
-
-@layer utilities {
-  /* Faint blueprint grid that fades out toward the edges. */
-  .bg-blueprint {
-    background-image:
-      linear-gradient(to right, var(--border) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 70% 60% at 35% 40%, #000 30%, transparent 100%);
+    @apply bg-primary/20;
   }
 }
 
