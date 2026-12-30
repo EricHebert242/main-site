@@ -1,0 +1,8 @@
+import { SiteHome } from "@/components/site-home";
+import { buildMetadata } from "@/lib/metadata";
+
+export const metadata = buildMetadata("pt");
+
+export default function Inicio() {
+  return <SiteHome locale="pt" />;
+}

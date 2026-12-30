@@ -1,18 +1,23 @@
+"use client";
+
 import { ArrowUpRight, Link as LinkIcon, MapPin } from "lucide-react";
 
 import { ContactForm } from "@/components/contact-form";
 import { GitHubIcon } from "@/components/icons";
+import { useLocale } from "@/components/locale-provider";
 import { SectionHeading } from "@/components/section-heading";
 import { site } from "@/content/site";
 
 export function Contact() {
+  const { t } = useLocale();
+
   const links = [
     { label: "GitHub", value: site.github.username, href: site.github.url, icon: <GitHubIcon /> },
     ...(site.linkedin
       ? [
           {
             label: "LinkedIn",
-            value: "Profile",
+            value: t.contact.linkedinValue,
             href: site.linkedin,
             icon: <LinkIcon className="size-4" />,
           },
@@ -26,18 +31,16 @@ export function Contact() {
         <SectionHeading
           id="contact-title"
           index={4}
-          label="Contact"
-          title="Let's work together"
-          description="Have a project, a role, or a question? Send me a message and I'll get back to you."
+          label={t.contact.label}
+          title={t.contact.title}
+          description={t.contact.description}
         />
 
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <ul className="space-y-3">
-            <li className="flex items-center gap-3 rounded-lg border bg-card/60 p-4 text-sm">
+            <li className="flex items-center gap-3 rounded-lg border bg-card p-4 text-sm">
               <MapPin className="size-4 text-primary" aria-hidden="true" />
-              <span className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
-                Location
-              </span>
+              <span className="text-muted-foreground">{t.contact.location}</span>
               <span className="ml-auto">{site.location}</span>
             </li>
             {links.map((link) => (
@@ -46,12 +49,10 @@ export function Contact() {
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center gap-3 rounded-lg border bg-card/60 p-4 text-sm transition-colors hover:border-primary/40"
+                  className="group flex items-center gap-3 rounded-lg border bg-card p-4 text-sm transition-colors hover:border-primary/40"
                 >
                   <span className="text-primary">{link.icon}</span>
-                  <span className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
-                    {link.label}
-                  </span>
+                  <span className="text-muted-foreground">{link.label}</span>
                   <span className="ml-auto flex items-center gap-1">
                     {link.value}
                     <ArrowUpRight
